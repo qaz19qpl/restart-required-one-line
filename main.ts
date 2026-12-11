@@ -12,9 +12,8 @@ if (line.includes("\n") || line.length > 199) {
   throw new Error(`entry must be one line of at most 199 chars, got ${line.length}`);
 }
 
-const outDir = process.env.OUTPUT_DIR ?? "/output";
+const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? process.env.OUTPUT_DIR ?? "/output";
 mkdirSync(outDir, { recursive: true });
-chmodSync(outDir, 0o755);
 
 const outPath = join(outDir, "entry.txt");
 writeFileSync(outPath, line + "\n", "utf8");
